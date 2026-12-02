@@ -78,7 +78,15 @@ public class Vegetable implements ProductOperations {
 
     @Override
     public void printDetails() {
-        System.out.println("Vegetable: " + name);
+        System.out.println("Vegetable Details:");
+
+        System.out.println("Name: " + name);
+        System.out.println("Color: " + color);
+        System.out.println("Origin: " + origin);
+        System.out.println("Weight: " + weight + " kg");
+        System.out.println("Fresh: " + fresh);
+        System.out.println("Price per kg: " + pricePerKg + " RON");
+        System.out.println("Total price: " + calculatePrice() + " RON");
     }
 
     @Override
