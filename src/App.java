@@ -107,13 +107,13 @@ public class App {
 
         Object[] beverages = {
                 new Beverage("Ayran",6.3, " 15/12/2026",100, 100, 4.0, 6, "Yogurt based", false, 0.20),
-                new Beverage("Ice Tea", 6, "7/12/2026", 90, 240, 30, 2, "Cold brewed tea", true, 0.50),
+                new Beverage("Ice Tea", 6, "7/12/2026", 90, 240, 30, 2, "Cold brewed tea", false, 0.50),
                 new Beverage("Orange Juice", 10, "9/12/2026", 50, 250, 21, 4, "Fruit Juice", false, 1),
                 new Beverage("Whiskey", 76, "02/12/2029", 60, 40, 100, 13, "Alcoholic Spirit", false, 0.70),
                 new Beverage("Martini", 215, "02/01/2027", 125, 110, 1, -18, "Alcoholic Cocktail", false, 0.75),
                 new Beverage("Coke",25, "02/05/2027", 42, 0.33, 35, 4, "Soft Drink", true, 0.33),
                 new Beverage("Mineral Water", 1, "20/12/2026", 0, 0.5, 0, 4, "Mineral Water", true, 0.5),
-                new Beverage("Kefir", 1.80, "15712/2026", 250, 0.50, 20, 4, "Fermented Milk Drink", false, 0.50),
+                new Beverage("Kefir", 1.80, "15/12/2026", 250, 0.50, 20, 4, "Fermented Milk Drink", false, 0.50),
                 new Beverage("Lemonade", 1.80, "20/12/2026", 200, 0.50, 45,4, "Lemon Drink", false, 0.50),
                 new Beverage("Energy Drink", 2.50, "15/06/2027", 225,0.50, 55, 4, "Energy Drink", true, 0.50)
         };
@@ -125,13 +125,13 @@ public class App {
                 new Dessert("Tiramisu", 5.50, "08/12/2026", 450,0.50, 35, 4, "Italian Dessert", true, 500),
                 new Dessert("Mochi", 4.50, "10/12/2026", 500, 0.50, 40, 4, "Japanese Rice Cake", false, 500),
                 new Dessert("Dango", 4.00, "10/12/2026", 850, 0.50, 100,4, "Japanese Rice Dumpling", false, 500),
-                new Dessert("Fruit Cake", 4.50, "12/12/2026", 1650, 0.5, 125, 20, "Fruit Cake", false, 500),
-                new Dessert("Waffle", 6.00, "05/12/2026", 1400, 0.5, 100, 4, "Belgium Dessert", true, 500),
+                new Dessert("Fruit Cake", 4.50, "12/12/2026", 1650, 0.5, 125, 20, "Traditional Fruit Cake", false, 500),
+                new Dessert("Waffle", 6.00, "05/12/2026", 1400, 0.5, 100, 4, "Belgian Dessert", true, 500),
                 new Dessert("Baklava", 7.00, "08/12/2026", 2200, 0.5, 150, 20, "Turkish Pastry Dessert", false, 500),
                 new Dessert("Magnolia", 5.00, "06/12/2026", 750, 0.50, 65, 4, "Milk Pudding Dessert", false, 500),
                 new Dessert("San Sebastian Cheesecake", 6.50, "07/12/2026", 1750, 0.50, 100, 4, "Basque Cheesecake", false, 500),
                 new Dessert("Pavlova", 6.00, "06/12/2026", 1250, 0.50, 140, 4, "Meringue-Based Dessert", false, 500),
-                new Dessert("Creme Brulee", 5.50, "07/12/2026", 650, 0.20, 55, 4, "French Custard Dessert", false, 500)
+                new Dessert("Creme Brulee", 5.50, "07/12/2026", 650, 0.20, 55, 4, "French Custard Dessert", false, 200)
         };
         for(Object dessert : desserts){
             System.out.println(dessert);
