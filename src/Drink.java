@@ -31,17 +31,71 @@ public class Drink implements ProductOperations {
     this.name = s.name;
     this.price = s.price;
     this.mililiters = s.mililiters;
-    
+    this.plastic = s.plastic;
+    this.cap = s.cap;
     
     
         }
+    
+    //setters for all of these
+    
+    public void setPrice(double d ){
+    this.price = d;
+   }
+    public void setName(String n){
+    this.name = n;
+   }
+    public void setAmount(int m){
+    this.mililiters = m;
+   }
+    public void setBottle(boolean g ){
+    this.plastic = g;
+   }
+    public void setCap(boolean c ){
+    this.cap = c;
+   }
+    
+    
+    //getters for all of these
+    
+    public double getPrice(){
+    return price;}
+    
+    public String getName(){
+    return name;}
+    
+    public int getAmount(){
+    return mililiters;
+   }
+    public boolean getBottle(){
+    return plastic;
+   }
+    public String getBottle2(){
+    return plastic ? "plastic" : "aluminum";
+   }
+    public boolean getCap(){
+    return cap;
+   }
+    public String getCap2(){
+        return cap ? "other" : "screw-on";
+    }
+    
+   //wauuuuu
+    @Override
+    public String toString(){
+        return "Drink: " +"name: "+ name +" Price: " + calculatePrice() + " euros Liquid: "+ mililiters +" "+ getBottle2() +" container "+ getCap2() + " cap";
+   }
+
+    
+    
+    // interface interfacing
     @Override
    public double calculatePrice(){
        double fee = 0.50;
    return this.price + fee;}
       @Override
    public void printDetails(){
-       char str = 'T';
+       System.out.println(this.toString()); //may be changed for a different function if it is better suited from interface
        
    }
   }
