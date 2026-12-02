@@ -14,14 +14,18 @@ public class MineralWater extends Drink{
 
     //constructors
     public MineralWater(){
+    super();
     this.carbonation = false;
     this.refrigerated = false;
     }
-    public MineralWater(boolean carb, boolean ref){
+    
+    public MineralWater(String name, int mililiters, double price, boolean plastic, boolean cap, boolean carb, boolean ref){
+        super(name,mililiters,price, plastic, cap);
         this.carbonation = carb;
         this.refrigerated = ref;
     }
     public MineralWater(MineralWater c){
+        super(c);
         this.carbonation = c.carbonation;
         this.refrigerated = c.refrigerated;
     }

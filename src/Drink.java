@@ -19,7 +19,7 @@ public class Drink implements ProductOperations {
     this.plastic = true;
     this.cap = false;
     }
-    
+    //name mils price bottle cap
     public Drink(String name, int mililiters, double price, boolean plastic, boolean cap){
     this.mililiters = mililiters;
     this.name = name;
@@ -82,6 +82,8 @@ public class Drink implements ProductOperations {
     
    //wauuuuu
     @Override
+    
+
     public String toString(){
         return "Drink: " +"name: "+ name +" Price: " + calculatePrice() + " euros Liquid: "+ mililiters +" "+ getBottle2() +" container "+ getCap2() + " cap";
    }

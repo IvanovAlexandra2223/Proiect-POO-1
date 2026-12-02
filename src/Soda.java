@@ -19,6 +19,7 @@ public class Soda extends Drink{
         this.kcal = 0;
         this.sugaramt = 0;
     }
+    
     public Soda(String name, int mililiters, double price, boolean plastic, boolean cap, int kcal, int sugaramt, boolean carb, boolean ice, boolean stev){
         super(name,mililiters,price, plastic, cap);
         this.kcal = kcal;
