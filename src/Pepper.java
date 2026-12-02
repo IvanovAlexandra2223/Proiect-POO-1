@@ -54,10 +54,24 @@ public class Pepper extends Vegetable {
 
     @Override
     public void printDetails() {
-        System.out.println("Pepper type: " + type);
+        System.out.println("Pepper Details:");
+
+        System.out.println("Name: " + getName());
+        System.out.println("Color: " + getColor());
+        System.out.println("Origin: " + getOrigin());
+        System.out.println("Weight: " + getWeight() + " kg");
+        System.out.println("Fresh: " + getFresh());
+        System.out.println("Price per kg: " + getPricePerKg() + " RON");
+
+        //specific
+        System.out.println("Type: " + type);
         System.out.println("Seed count: " + seedCount);
         System.out.println("Spicy: " + spicy);
+
+        //inherited
+        System.out.println("Total price: " + calculatePrice() + " RON");
     }
+
     @Override
     public double calculatePrice() {
         return super.calculatePrice();
