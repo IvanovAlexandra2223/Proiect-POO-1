@@ -9,18 +9,20 @@ public class Fruit implements FruitOperations {
     private String color;
 
     @Override
-    public double calculateTotalPrice() {
+    public double calculatePrice() {
         double price = (weightInGrams / 1000) * pricePerKg;
         return price;
     }
 
+
     @Override
-    public double calculateVitaminC() {
-        double vitaminC = (weightInGrams / 100) * 5;    // 5 мг на 100 г
-        if (!this.getIsFresh()) {
-            vitaminC *= 0.8;
-        }
-        return vitaminC;
+    public void printDetails() {
+        System.out.println("name=" + name +
+                ", weight=" + weightInGrams + " g" +
+                ", pricePerKg=" + pricePerKg +
+                ", country=" + countryOfOrigin +
+                ", fresh=" + isFresh +
+                ", color=" + color);
     }
 
     public Fruit() {

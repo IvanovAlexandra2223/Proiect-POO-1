@@ -6,7 +6,7 @@ public class Orange extends Fruit {
     private boolean isEasyToPeel;
 
     @Override
-    public double calculateTotalPrice() {
+    public double calculatePrice() {
         double price = (this.getWeightInGrams() / 1000) * this.getPricePerKg();
         if (isSeedless) {
             price *= 1.15;
@@ -15,12 +15,10 @@ public class Orange extends Fruit {
     }
 
     @Override
-    public double calculateVitaminC() {
-        double vitaminC = (this.getWeightInGrams() / 100) * 53; //содерж 53 мг на 100 гр
-        if (!this.getIsFresh()) {
-            vitaminC *= 0.7;
-        }
-        return vitaminC;
+    public void printDetails() {
+        System.out.println("Orange{" + super.toString() + ", seedless=" + isSeedless +
+                ", peelThickness=" + peelThickness + " mm" +
+                ", easyToPeel=" + isEasyToPeel + "}");
     }
 
 

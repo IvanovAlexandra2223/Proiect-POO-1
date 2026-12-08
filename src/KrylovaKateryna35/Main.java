@@ -1,8 +1,62 @@
 package KrylovaKateryna35;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
+    public static void filterApplesByPriceAndSweetness(ArrayList<Apple> apples, double maxPricePerKg, int minSweetness) {
+        boolean found = false;
+        for (Apple a : apples) {
+            if (a.getPricePerKg() < maxPricePerKg && a.getSweetnessLevel() > minSweetness) {
+                System.out.println(a);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No apples match the conditions");
+        }
+    }
+
+    public static void filterApplesByWeightAndOrganic(ArrayList<Apple> apples, double minWeight, boolean organic) {
+        boolean found = false;
+        for (Apple a : apples) {
+            if (a.getWeightInGrams() > minWeight && a.getIsOrganic() == organic) {
+                System.out.println(a);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No apples match the conditions");
+        }
+    }
+
+
+    public static void filterOrangesByWeightAndEasyToPeel(ArrayList<Orange> oranges, double minWeight, boolean easyToPeel) {
+        boolean found = false;
+        for (Orange o : oranges) {
+            if (o.getWeightInGrams() > minWeight && o.getIsEasyToPeel() == easyToPeel) {
+                System.out.println(o);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No oranges match the conditions");
+        }
+    }
+
+    public static void filterOrangesByPeelAndCountry(ArrayList<Orange> oranges, double maxPeelThickness, String country) {
+        boolean found = false;
+        for (Orange o : oranges) {
+            if (o.getPeelThickness() < maxPeelThickness && o.getCountryOfOrigin().equalsIgnoreCase(country)) {
+                System.out.println(o);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No oranges match the conditions");
+        }
+    }
+
     public static void main(String[] args) {
         //2
         Fruit f1 = new Fruit();
@@ -15,7 +69,7 @@ public class Main {
 
 
         Apple a1 = new Apple();
-        Apple a2=new Apple("Apple", 173, 8.5, "Romania", true, "red", "Golden", true, 7, 8.3);
+        Apple a2 = new Apple("Apple", 173, 8.5, "Romania", true, "red", "Golden", true, 7, 8.3);
         Apple a3 = new Apple(a1);
         System.out.println("\nApples");
         System.out.println("a1: " + a1);
@@ -36,8 +90,8 @@ public class Main {
 
 
         //3
-        ArrayList<Apple> apples =new ArrayList<>();
-        ArrayList<Orange> oranges=new ArrayList<>();
+        ArrayList<Apple> apples = new ArrayList<>();
+        ArrayList<Orange> oranges = new ArrayList<>();
 
         apples.add(new Apple("Apple", 180, 12.5, "Romania", true, "Red", "Golden", false, 7, 7.5));
         apples.add(new Apple("Apple", 150, 10.0, "Poland", true, "Green", "Granny Smith", false, 3, 7.0));
@@ -62,15 +116,52 @@ public class Main {
         oranges.add(new Orange("Orange", 260, 11.5, "Spain", true, "Orange", false, 4.8, true));
 
         System.out.println("Apples from array: ");
-        for(Apple a:apples){
+        for (Apple a : apples) {
             System.out.println(a);
+
         }
+
         System.out.println();
 
         System.out.println("Oranges from array: ");
-        for(Orange o:oranges){
+        for (Orange o : oranges) {
             System.out.println(o);
         }
+
+
+
+
+
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("\n\n\nOranges: weight and easy to peel");
+        System.out.print("Min weight (g): ");
+        double minWeightO = scanner.nextDouble();
+        System.out.print("Easy to peel (true/false): ");
+        boolean easy = scanner.nextBoolean();
+        filterOrangesByWeightAndEasyToPeel(oranges, minWeightO, easy);
+
+        System.out.println("\n Oranges: peel and country");
+        System.out.print("Max peel thickness (mm): ");
+        double maxPeel = scanner.nextDouble();
+        System.out.print("Country: ");
+        String country = scanner.next();
+        filterOrangesByPeelAndCountry(oranges, maxPeel, country);
+
+        System.out.println("\nApples: price and sweetness");
+        System.out.print("Max price per kg: ");
+        double maxPrice = scanner.nextDouble();
+        System.out.print("Min sweetness (1-10): ");
+        int minSweet = scanner.nextInt();
+        filterApplesByPriceAndSweetness(apples, maxPrice, minSweet);
+
+        System.out.println("\n Apples: weight and organic");
+        System.out.print("Min weight (g): ");
+        double minWeight = scanner.nextDouble();
+        System.out.print("Organic (true/false): ");
+        boolean organic = scanner.nextBoolean();
+        filterApplesByWeightAndOrganic(apples, minWeight, organic);
     }
 
 }

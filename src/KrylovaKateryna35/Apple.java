@@ -7,7 +7,7 @@ public class Apple extends Fruit {
     private double diameter;
 
     @Override
-    public double calculateTotalPrice() {
+    public double calculatePrice() {
         double price = (this.getWeightInGrams() / 1000) * this.getPricePerKg();
         if (isOrganic) {
             price *= 1.2;
@@ -16,12 +16,12 @@ public class Apple extends Fruit {
     }
 
     @Override
-    public double calculateVitaminC() {
-        double vitaminC = (this.getWeightInGrams() / 100) * 5;    // 5 мг на 100 г
-        if (!this.getIsFresh()) {
-            vitaminC *= 0.8;
-        }
-        return vitaminC;
+    public void printDetails() {
+        System.out.println("Apple {" + super.toString() +
+                ", variety=" + variety +
+                ", organic=" + isOrganic +
+                ", sweetness=" + sweetnessLevel +
+                ", diameter=" + diameter + " cm}");
     }
 
 
