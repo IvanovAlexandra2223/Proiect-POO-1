@@ -1,3 +1,5 @@
+package SorinStegaru;
+
 import java.util.ArrayList;
 
 public class VegetableDemo {
@@ -48,7 +50,6 @@ public class VegetableDemo {
 
         System.out.println("Vegetables");
         for (Vegetable v : vegetables) {
-//            System.out.println(v);
             v.printDetails();
             System.out.println("\n \n");
         }
@@ -56,7 +57,6 @@ public class VegetableDemo {
 
         System.out.println("\nTomatoes");
         for (Tomato t : tomatoes) {
-//            System.out.println(t);
             t.printDetails();
             System.out.println("\n \n");
         }
@@ -64,7 +64,6 @@ public class VegetableDemo {
 
         System.out.println("\nPeppers");
         for (Pepper p : peppers) {
-//            System.out.println(p);
             p.printDetails();
             System.out.println("\n \n");
         }

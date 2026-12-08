@@ -1,3 +1,12 @@
+package AllProducts;
+
+import AllProducts.PatrascuMarian.DigitalProduct;
+import AllProducts.PatrascuMarian.PhysicalProduct;
+import AllProducts.Sinem.Beverage;
+import AllProducts.Sinem.Dessert;
+import AllProducts.TanasuicaMarius.FoodProduct;
+import AllProducts.TanasuicaMarius.NonFoodProduct;
+
 public class App {
     public static void main(String[] args) throws Exception {
         

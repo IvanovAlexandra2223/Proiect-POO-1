@@ -1,3 +1,6 @@
+package SorinStegaru;
+import CommonClasses.*;
+
 public class Vegetable implements ProductOperations {
 
     private String name;

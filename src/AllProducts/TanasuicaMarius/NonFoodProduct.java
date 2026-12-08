@@ -1,3 +1,7 @@
+package AllProducts.TanasuicaMarius;
+
+import AllProducts.Product;
+
 public class NonFoodProduct extends Product {
     private String brand;
     private String color;

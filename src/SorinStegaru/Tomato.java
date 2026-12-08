@@ -1,3 +1,5 @@
+package SorinStegaru;
+
 public class Tomato extends Vegetable {
 
     private String variety;

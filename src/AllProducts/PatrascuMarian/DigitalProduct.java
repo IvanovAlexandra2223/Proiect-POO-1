@@ -1,3 +1,7 @@
+package AllProducts.PatrascuMarian;
+
+import AllProducts.Product;
+
 public class DigitalProduct extends Product {
     private String platform;         // platforma de pe care se ruleaza programul
     private String language;        // in ce limba (romana sau engleza)

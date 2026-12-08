@@ -1,3 +1,5 @@
+package SorinStegaru;
+
 public class Pepper extends Vegetable {
 
     private String type;

@@ -1,4 +1,8 @@
-public class Beverage extends FoodProduct{
+package AllProducts.Sinem;
+
+import AllProducts.TanasuicaMarius.FoodProduct;
+
+public class Beverage extends FoodProduct {
     private String beverageType;
     private boolean carbonated;
     private double volume;
