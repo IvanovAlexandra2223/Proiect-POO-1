@@ -1,3 +1,7 @@
+package AllProducts.PatrascuMarian;
+
+import AllProducts.Product;
+
 public class PhysicalProduct extends Product {
     private String color;
     private String material;

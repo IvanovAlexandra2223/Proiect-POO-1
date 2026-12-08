@@ -1,3 +1,7 @@
+package AllProducts.Sinem;
+
+import AllProducts.TanasuicaMarius.FoodProduct;
+
 public class Dessert extends FoodProduct {
     private String dessertType;
     private boolean containsChoco;

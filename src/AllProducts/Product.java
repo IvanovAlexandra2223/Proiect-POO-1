@@ -1,3 +1,7 @@
+package AllProducts;
+
+import CommonClasses.ProductOperations;
+
 public class Product implements ProductOperations {
     public String name;
     public double price;

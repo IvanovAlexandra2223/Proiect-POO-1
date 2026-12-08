@@ -1,6 +1,8 @@
 package KrylovaKateryna35;
 
-public class Fruit implements FruitOperations {
+import CommonClasses.ProductOperations;
+
+public class Fruit implements ProductOperations {
     private String name;
     private double weightInGrams;
     private double pricePerKg;

@@ -1,3 +1,7 @@
+package AllProducts.TanasuicaMarius;
+
+import AllProducts.Product;
+
 public class FoodProduct extends Product {
     private String expirationDate;
     private double calories;
