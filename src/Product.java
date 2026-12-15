@@ -27,7 +27,9 @@ public class Product implements ProductOperations {
             name, price
         );
     }
-
+    public String getName(){
+        return  name;
+    }
     @Override
     public void printDetails() {
         System.out.println(this);
