@@ -1,3 +1,5 @@
+import javax.swing.SwingUtilities;
+
 public class App {
     public static void main(String[] args) throws Exception {
         
@@ -136,6 +138,11 @@ public class App {
         for(Object dessert : desserts){
             System.out.println(dessert);
         }
+
+        SwingUtilities.invokeLater(() -> {
+            ProductFilterGUI gui = new ProductFilterGUI(beverages, desserts);
+            gui.setVisible(true);
+        });
 
     }
 }
