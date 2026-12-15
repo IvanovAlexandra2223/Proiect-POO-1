@@ -3,210 +3,201 @@ import java.awt.*;
 
 public class ProductGui extends JFrame {
 
+        private Object[] vectorPhysicalProduct;
+        private Object[] vectorDigitalProduct;
 
-    private Object[] vectorPhysicalProduct;
-    private Object[] vectorDigitalProduct;
+        private JComboBox<String> type;
 
-    private JComboBox<String> type;
-    private JComboBox<String> list;
+        private JTextField fCondition;
+        private JTextField sCondition;
 
-    private JTextField fCondition;
-    private JTextField sCondition;
+        private JLabel firstLabel;
+        private JLabel secLabel;
 
-    private JLabel firstLabel;
-    private JLabel secLabel;
-
-    private JTextArea result;
+        private JTextArea result;
 
 
-    public ProducGUI(Object[] vectorPhysicalProduct, Object[] vectorDigitalProduct) {
-        this.vectorPhysicalProduct = vectorPhysicalProduct;
-        this.vectorDigitalProduct = vectorDigitalProduct;
+        public ProducGUI(Object[] vectorPhysicalProduct, Object[] vectorDigitalProduct) {
+            this.vectorPhysicalProduct = vectorPhysicalProduct;
+            this.vectorDigitalProduct = vectorDigitalProduct;
 
+            setTitle("Product Search");
+            setSize(900, 600);
+            setDefaultCloseOperation(EXIT_ON_CLOSE);
+            setLocationRelativeTo(null);
 
-        setTitle("Product fiind");
-        setSize(900, 600);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+            JPanel mainPan = new JPanel(new BorderLayout(10, 10));
+            mainPan.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
+            JPanel inpPan = new JPanel(new GridLayout(4, 2, 10, 10));
 
-        JPanel mainPan = new JPanel(new BorderLayout(10, 10));
-        mainPan.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+            type = new JComboBox<>(new String[]{
+                    "Physical: Material and Color",
+                    "Physical: Name and Warranty",
+                    "Digital: Platform and Format",
+                    "Digital: Name and Size"
+            });
 
-        JPanel inpPan = new JPanel(new GridLayout(5, 2, 10, 10));
+            firstLabel = new JLabel("Material");
+            secLabel = new JLabel("Color");
 
+            fCondition = new JTextField();
+            sCondition = new JTextField();
 
-        list = new JComboBox<>(new String[]{
-                "Physical",
-                "Digital"
-        });
-        type = new JComboBox<>(new String[]{
-                "Physical: Material and Color",
-                "Physical: Name and Warranty",
-                "Digital: Platform and Format",
-                "Digital: Name and Size"
-        });
+            JButton searchBu = new JButton("Search");
 
+            inpPan.add(new JLabel("Search type"));
+            inpPan.add(type);
 
-        firstLabel = new JLabel("Material");
-        secLabel = new JLabel("Color");
+            inpPan.add(firstLabel);
+            inpPan.add(fCondition);
 
-        fCondition = new JTextField();
-        sCondition = new JTextField();
+            inpPan.add(secLabel);
+            inpPan.add(sCondition);
 
-        JButton searchBu = new JButton("Search");
+            inpPan.add(new JLabel());
+            inpPan.add(searchBu);
 
-        inpPan.add(new JLabel("Search list"));
-        inpPan.add(list);
+            result = new JTextArea();
+            result.setEditable(false);
+            result.setFont(new Font("Arial Black", Font.PLAIN, 14));
 
-        inpPan.add(new JLabel("Search type"));
-        inpPan.add(type);
+            JScrollPane scrolling = new JScrollPane(result);
 
-        inpPan.add(firstLabel);
-        inpPan.add(fCondition);
-        inpPan.add(secLabel);
-        inpPan.add(sCondition);
+            mainPan.add(inpPan, BorderLayout.NORTH);
+            mainPan.add(scrolling, BorderLayout.CENTER);
 
-        inpPan.add(new JLabel());
-        inpPan.add(searchBu);
+            add(mainPan);
 
-        result = new JTextArea();
-        result.setEditable(false);
-        result.setFont(new Font("Arial Black", Font.PLAIN, 16));
-
-        JScrollPane scrolling = new JScrollPane(result);
-
-        mainPan.add(inpPan, BorderLayout.NORTH);
-        mainPan.add(scrolling, BorderLayout.CENTER);
-
-        add(mainPan);
-
-        type.addActionListener(e -> updLabel());
-        searchBu.addActionListener(e -> searchd());
-    }
-
-
-    private void updLabel() {
-
-        if (type.getSelectedIndex() == 0) {
-            firstLabel.setText("Material");
-            secLabel.setText("Color");
-        } else if (type.getSelectedIndex() == 1) {
-            firstLabel.setText("Name");
-            secLabel.setText("Warranty");
-        } else if (type.getSelectedIndex() == 2) {
-            firstLabel.setText("Platform");
-            secLabel.setText("Format");
-        } else if (type.getSelectedIndex() == 3) {
-
-            firstLabel.setText("Name");
-            secLabel.setText("Size");
+            type.addActionListener(e -> updLabel());
+            searchBu.addActionListener(e -> searchd());
         }
 
-    }
 
-    private void searchd() {
-        result.setText("");
+        private void updLabel() {
+            int index = type.getSelectedIndex();
 
-        String fIn = fCondition.getText().trim();
-        String sIN = sCondition.getText().trim();
-
-        if (fIn.isEmpty() || sIN.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please enter both condition",
-                    "Mising condition",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-        int index = type.getSelectedIndex();
-
-        try {
             if (index == 0) {
-                filterPhysicalByMaterialAndColor(vectorPhysicalProduct, fIn, sIN);
+                firstLabel.setText("Material");
+                secLabel.setText("Color");
             } else if (index == 1) {
-                int warranty = Integer.parseInt(sIN);
-                filterPhysicalByNameAndWarranty(vectorPhysicalProduct, fIn, warranty);
+                firstLabel.setText("Name");
+                secLabel.setText("Minimum warranty (months)");
             } else if (index == 2) {
-                filterDigitalProductByPlatformAndFormat(vectorDigitalProduct, fIn, sIN);
+                firstLabel.setText("Platform (Windows/Android/iOS/Web)");
+                secLabel.setText("Format (EXE/APK/ZIP/IPA/MP3/MP4)");
             } else if (index == 3) {
-                double minSize = Double.parseDouble(sIN);
-                filterDigitalProductByNameAndSize(vectorDigitalProduct, fIn, minSize);
+                firstLabel.setText("Name");
+                secLabel.setText("Minimum size (MB)");
             }
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please enter a valid number.",
-                    "Invalid input",
-                    JOptionPane.ERROR_MESSAGE
-            );
+
+            fCondition.setText("");
+            sCondition.setText("");
+            result.setText("");
         }
 
-    }
+        private void searchd() {
+            result.setText("");
 
-    private void display(Product v) {
-        result.append(v.toString());
-        result.append("Final price: " + v.calculatePrice() + " euros\n\n");
-    }
+            String fIn = fCondition.getText().trim();
+            String sIn = sCondition.getText().trim();
 
-    private void filterPhysicalByMaterialAndColor(Object[] vectorPhysicalProduct, String Material, String Color) {
-        boolean found = false;
-
-        for (Object pp : vectorPhysicalProduct) {
-            PhysicalProduct p = (PhysicalProduct) pp;
-            if (p.getMaterial().equalsIgnoreCase(Material) && p.getColor().equalsIgnoreCase(Color)) {
-                display(p);
-                found = true;
+            if (fIn.isEmpty() || sIn.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Please enter both conditions.",
+                        "Missing conditions",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
             }
-        }
-        if (!found) {
-            result.setText("No PhysicalProduct match the conditions");
-        }
-    }
 
-    private void filterPhysicalByNameAndWarranty(Object[] vectorPhysicalProduct, String Name, int Warranty) {
-        boolean found = false;
+            int index = type.getSelectedIndex();
 
-        for (Object pp : vectorPhysicalProduct) {
-            PhysicalProduct p = (PhysicalProduct) pp;
-            if (p.getName().equalsIgnoreCase(Name) && p.getWarranty() > Warranty) {
-                display(p);
-                found = true;
-            }
-        }
-        if (!found) {
-            result.setText("No PhysicalProduct match the conditions");
-        }
-    }
-
-    private void filterDigitalProductByPlatformAndFormat(Object[] vectorDigitalProduct, String Platform, String Format) {
-        boolean found = false;
-        for (Object dp : vectorDigitalProduct) {
-            DigitalProduct d = (DigitalProduct) dp;
-            if (d.getPlatform().equalsIgnoreCase(Platform) && d.getFileFormat().equalsIgnoreCase(Format)) {
-                display(d);
-                found = true;
+            try {
+                if (index == 0) {
+                    filterPhysicalByMaterialAndColor(vectorPhysicalProduct, fIn, sIn);
+                } else if (index == 1) {
+                    int warranty = Integer.parseInt(sIn);
+                    filterPhysicalByNameAndWarranty(vectorPhysicalProduct, fIn, warranty);
+                } else if (index == 2) {
+                    filterDigitalProductByPlatformAndFormat(vectorDigitalProduct, fIn, sIn);
+                } else if (index == 3) {
+                    double minSize = Double.parseDouble(sIn);
+                    filterDigitalProductByNameAndSize(vectorDigitalProduct, fIn, minSize);
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Please enter a valid number.",
+                        "Invalid input",
+                        JOptionPane.ERROR_MESSAGE
+                );
             }
         }
-        if (!found) {
-            result.setText("No DigitalProduct match the conditions");
-        }
-    }
 
-    private void filterDigitalProductByNameAndSize(Object[] vectorDigitalProduct, String Name, double minSize) {
-        boolean found = false;
-        for (Object dp : vectorDigitalProduct) {
-            DigitalProduct d = (DigitalProduct) dp;
-            if (d.getName().equalsIgnoreCase(Name) && d.getFileSize() > minSize) {
-                display(d);
-                found = true;
+        private void display(Product v) {
+            result.append(v.toString());
+            result.append("Final price: " + v.calculatePrice() + " euros\n\n");
+        }
+
+        private void filterPhysicalByMaterialAndColor(Object[] vectorPhysicalProduct, String material, String color) {
+            boolean found = false;
+
+            for (Object pp : vectorPhysicalProduct) {
+                PhysicalProduct p = (PhysicalProduct) pp;
+                if (p.getMaterial().equalsIgnoreCase(material) && p.getColor().equalsIgnoreCase(color)) {
+                    display(p);
+                    found = true;
+                }
+            }
+            if (!found) {
+                result.setText("No PhysicalProduct match the conditions");
             }
         }
-        if (!found) {
-            result.setText("No DigitalProduct match the conditions");
+
+        private void filterPhysicalByNameAndWarranty(Object[] vectorPhysicalProduct, String name, int warranty) {
+            boolean found = false;
+
+            for (Object pp : vectorPhysicalProduct) {
+                PhysicalProduct p = (PhysicalProduct) pp;
+                if (p.getName().equalsIgnoreCase(name) && p.getWarranty() > warranty) {
+                    display(p);
+                    found = true;
+                }
+            }
+            if (!found) {
+                result.setText("No PhysicalProduct match the conditions");
+            }
+        }
+
+        private void filterDigitalProductByPlatformAndFormat(Object[] vectorDigitalProduct, String platform, String format) {
+            boolean found = false;
+
+            for (Object dp : vectorDigitalProduct) {
+                DigitalProduct d = (DigitalProduct) dp;
+                if (d.getPlatform().equalsIgnoreCase(platform) && d.getFileFormat().equalsIgnoreCase(format)) {
+                    display(d);
+                    found = true;
+                }
+            }
+            if (!found) {
+                result.setText("No DigitalProduct match the conditions");
+            }
+        }
+
+        private void filterDigitalProductByNameAndSize(Object[] vectorDigitalProduct, String name, double minSize) {
+            boolean found = false;
+
+            for (Object dp : vectorDigitalProduct) {
+                DigitalProduct d = (DigitalProduct) dp;
+                if (d.getName().equalsIgnoreCase(name) && d.getFileSize() > minSize) {
+                    display(d);
+                    found = true;
+                }
+            }
+            if (!found) {
+                result.setText("No DigitalProduct match the conditions");
+            }
         }
     }
-
-
-}
