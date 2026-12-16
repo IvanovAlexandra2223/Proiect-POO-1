@@ -89,7 +89,7 @@ public class Drink implements ProductOperations {
     
 
     public String toString(){
-        return "Drink: " +"name: "+ name +" Price: " + calculatePrice() + " euros Liquid: "+ mililiters +" "+ getBottle2() +" container "+ getCap2() + " cap";
+        return "Drink: " +"name: "+ getName() +" Price: " + calculatePrice() + " euros Liquid: "+ getAmount() +" "+ getBottle2() +" container "+ getCap2() + " cap";
    }
 
     
