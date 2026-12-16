@@ -12,7 +12,7 @@ package app;
 import drinks_IvanovAlexandra.Drink;
 import drinks_IvanovAlexandra.MineralWater;
 import drinks_IvanovAlexandra.Soda;
-
+import gui.DrinksFilter;
 import java.util.ArrayList;
 
 
@@ -128,5 +128,9 @@ public class Drinks {
        
        for(int i = 0;i<soder.size();i++)
        water.get(i).printDetails();
+       
+    System.out.println("\n \n \n \n");
+       
+    DrinksFilter.filterBySizeSoda(soder, 0, 0.0);
     }
 }
