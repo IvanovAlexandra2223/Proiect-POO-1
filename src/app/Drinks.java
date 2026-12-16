@@ -2,7 +2,7 @@ package app;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
-
+import java.util.Scanner;
 /**
  *
  * @author User
@@ -132,5 +132,17 @@ public class Drinks {
     System.out.println("\n \n \n \n");
        
     DrinksFilter.filterBySizeSoda(soder, 0, 0.0);
+    
+       System.out.println("\n \n \n \n");
+       
+    DrinksFilter.filterByTastySoda(soder, true, true);
+    Scanner yuyu = new Scanner(System.in);
+       System.out.println("Wating for a substring to search in names");
+    String gg = yuyu.nextLine();
+ 
+       System.out.println("\n \n \n Names with " + gg + ": \n");
+    DrinksFilter.filterNameSoda(soder, gg);
+    DrinksFilter.filterNameWater(water, gg);
+    DrinksFilter.filterNameDrink(drinq, gg);
     }
 }
