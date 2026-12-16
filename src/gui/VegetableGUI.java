@@ -66,6 +66,12 @@ public class VegetableGUI extends JFrame {
 
         JButton searchButton = new JButton("Search");
 
+        JButton backButton = new JButton("Back to Main Menu");
+        backButton.addActionListener(e -> {
+            dispose();
+            new MainGUI().setVisible(true);
+        });
+
         inputPanel.add(new JLabel("Select list:"));
         inputPanel.add(listSelection);
 
@@ -89,6 +95,7 @@ public class VegetableGUI extends JFrame {
 
         mainPanel.add(inputPanel, BorderLayout.NORTH);
         mainPanel.add(scrollPane, BorderLayout.CENTER);
+        mainPanel.add(backButton, BorderLayout.SOUTH);
 
         add(mainPanel);
 
@@ -97,17 +104,12 @@ public class VegetableGUI extends JFrame {
     }
 
     private void updateLabels() {
-
         if (searchType.getSelectedIndex() == 0) {
-
             firstLabel.setText("Color:");
             secondLabel.setText("Origin:");
-
         } else {
-
             firstLabel.setText("Minimum weight:");
             secondLabel.setText("Maximum price:");
-
         }
 
         firstCondition.setText("");
@@ -116,20 +118,12 @@ public class VegetableGUI extends JFrame {
     }
 
     private ArrayList<Vegetable> getSelectedList() {
-
-        switch (listSelection.getSelectedIndex()) {
-            case 1:
-                return new ArrayList<>(vegetables);
-
-            case 2:
-                return new ArrayList<>(tomatoes);
-
-            case 3:
-                return new ArrayList<>(peppers);
-
-            default:
-                return allVegetables;
-        }
+        return switch (listSelection.getSelectedIndex()) {
+            case 1 -> new ArrayList<>(vegetables);
+            case 2 -> new ArrayList<>(tomatoes);
+            case 3 -> new ArrayList<>(peppers);
+            default -> allVegetables;
+        };
     }
 
     private void performSearch() {
