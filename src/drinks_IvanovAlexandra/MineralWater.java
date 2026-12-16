@@ -7,7 +7,7 @@ package drinks_IvanovAlexandra;/*
  *
  * @author User
  */
-public class MineralWater extends Drink {
+public class MineralWater extends Drink{
     private boolean carbonation;
     private boolean refrigerated;
     

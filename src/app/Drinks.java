@@ -31,62 +31,76 @@ public class Drinks {
        
         System.out.println(b);
        
-       //name mils price bottle cap
+               
+         //name mils price bottle cap
        ArrayList<Drink> drinq = new ArrayList<>();
        //ArrayList<Drink> drinq;
-       Drink a1 = new Drink("Tio",30,3,true,true);
+       Drink a1 = new Drink ("Tio",30,3,true,true);
        drinq.add(a1);
-       Drink a2 = new Drink("Cocola",300,10,false,true);
+       Drink a2 = new Drink ("Cocola",300,10,false,true);
        drinq.add(a2);
-       Drink a3 = new Drink("Sunny D",100,7,true,false);
+       Drink a3 = new Drink ("Sunny D",100,7,true,false);
        drinq.add(a3);
-       Drink a4 = new Drink("woeter",30,3,false,false);
+       Drink a4 = new Drink ("woeter",30,3,false,false);
        drinq.add(a4);
-       Drink a5 = new Drink("aaaaa",1000,1,true,false);
+       Drink a5 = new Drink ("aaaaa",1000,1,true,false);
        drinq.add(a5);
-       Drink a6 = new Drink("Sprong",2000,5.5,true,true);
+       Drink a6 = new Drink ("Sprong",2000,5.5,true,true);
        drinq.add(a6);
-       Drink a7 = new Drink("Gogo",350,10,true,true);
+       Drink a7 = new Drink ("Gogo",350,10,true,true);
        drinq.add(a7);
-       Drink a8 = new Drink("Empty glass",0,999999,false,false);
+       Drink a8 = new Drink ("Empty glass",0,999999,false,false);
        drinq.add(a8);
-       Drink a9 = new Drink("??????",9999999,1,true,true);
+       Drink a9 = new Drink ("??????",9999999,1,true,true);
        drinq.add(a9);
-       Drink a10 = new Drink("Pilk",1000,20,false,true);
+       Drink a10 = new Drink ("Pilk",1000,20,false,true);
        drinq.add(a10);
        
        
-       for(int i = 0;i<drinq.size();i++)
+       
+       
+       for(int i = 0;i<drinq.size();i++){
+           
            drinq.get(i).printDetails();
+           String name = drinq.get(i).getName();
+           char firstletter = name.charAt(0);
+           if (Character.toLowerCase(firstletter) == Character.toLowerCase('s')){
+            System.out.println("!! FOUND !! "+drinq.get(i).toString());
+                   }}
+       System.out.println();
+       System.out.println();
        
        // name mils price plastic? cap? kcal sugar carbonated? iced? diet?
        
        ArrayList<Soda> soder = new ArrayList<>();
-       Soda b1 = new Soda("Fanta", 1000, 7, true, true, 5000, 300, true, true, false);
+       Soda b1 = new Soda ("Fanta", 1000, 7, true, true, 5000, 300, true, true, false);
        soder.add(b1);
-       Soda b2 = new Soda("Root beer", 300, 10.50, false, false, 300, 50, true, false, false);
+       Soda b2 = new Soda ("Root beer", 300, 10.50, false, false, 300, 50, true, false, false);
        soder.add(b2);
-       Soda b3 = new Soda("Doctor pepper", 200, 11.10, false, false, 340, 10, true, true, false);
-       soder.add(b2);
-       Soda b4 = new Soda("Titi", 500, 4.70, true, true, 700, 100, true, true, false);
+       Soda b3 = new Soda ("Doctor pepper", 200, 11.10, false, false, 340, 10, true, true, false);
+       soder.add(b3);
+       Soda b4 = new Soda ("Titi", 500, 4.70, true, true, 700, 100, true, true, false);
        soder.add(b4);
-       Soda b5 = new Soda("Carbonated Milk", 5000, 10000, true, true, 0, 10, false, true, true);
+       Soda b5 = new Soda ("Carbonated Milk", 5000, 10000, true, true, 0, 10, false, true, true);
        soder.add(b5);
-       Soda b6 = new Soda("Jooce", 300, 10, false, false, 360, 120, true, false, false);
+       Soda b6 = new Soda ("Jooce", 300, 10, false, false, 360, 120, true, false, false);
        soder.add(b6);
-       Soda b7 = new Soda("Lil' Juic", 500, 0, true, true, 0, 0, true, true, false);
+       Soda b7 = new Soda ("Lil' Juic", 500, 0, true, true, 0, 0, true, true, false);
        soder.add(b7);
-       Soda b8 = new Soda("Pepsi", 300, 11, false, false, 320, 70, true, false, false);
+       Soda b8 = new Soda ("Pepsi", 300, 11, false, false, 320, 70, true, false, false);
        soder.add(b8);
-       Soda b9 = new Soda("Doctor pepper", 200, 11, false, false, 340, 10, true, true, true);
+       Soda b9 = new Soda ("Doctor pepper", 200, 11, false, false, 340, 10, true, true, true);
        soder.add(b9);
-       Soda b10 = new Soda("Tedi", 300, 7, false, false, 600, 20, false, false, false);
+       Soda b10 = new Soda ("Tedi", 300, 7, false, false, 600, 20, false, false, false);
        soder.add(b10);
        
        
        for(int i = 0;i<soder.size();i++)
        soder.get(i).printDetails();
        
+       
+      System.out.println();
+      System.out.println();
        
 //name mils price plastic? cap? carbonation? cold?
       ArrayList<MineralWater> water = new ArrayList<>();

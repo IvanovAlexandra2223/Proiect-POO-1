@@ -7,7 +7,7 @@ package drinks_IvanovAlexandra;/*
  *
  * @author User
  */
-public class Soda extends Drink {
+public class Soda extends Drink{
     private int kcal;
     private int sugaramt;
     private boolean carbonation;
@@ -62,7 +62,7 @@ public class Soda extends Drink {
    public int getKcal(){
    return kcal;
    }
-   public int getsugar(){
+   public int getSugar(){
    return sugaramt;
    }
    public boolean getCarbonation(){
@@ -86,7 +86,7 @@ public class Soda extends Drink {
    
    @Override
    public String toString(){
-        return "Soda" + "(" + getFake2() + ")" +": " +"name: "+ getName() +" Price: " + calculatePrice() + " euros Liquid: "+ getAmount() +" "+ getBottle2() +" container "+ getCap2() + " cap " + sugaramt + " g sugar/mg stevia " + kcal + " kcal " + getCarbonation2() +" "+ getIce2();
+        return "Soda" + "(" + getFake2() + ")" +": " +"name: "+ getName() +" Price: " + calculatePrice() + " euros Liquid: "+ getAmount() +" "+ getBottle2() +" container "+ getCap2() + " cap " + getSugar() + " g sugar/mg stevia " + getKcal() + " kcal " + getCarbonation2() +" "+ getIce2();
         
         
    }
