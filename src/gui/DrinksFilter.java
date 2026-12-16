@@ -105,6 +105,53 @@ public class DrinksFilter {
         }
         }
         }
-            
+    public static void filterNameSoda(ArrayList<Soda> sodaa , String g){
+        boolean f = false;
+        
+        
+        for (int i =0; i < sodaa.size(); i++){
+            String n = sodaa.get(i).getName();
+            if(n.contains(g)){
+                System.out.println(sodaa.get(i));
+                f = true;
+            }
+        }
+        if (!f) {
+            System.out.println("none of them! sorry");
+    }
+    }
+    
+        public static void filterNameWater(ArrayList<MineralWater> sodaa , String g){
+        boolean f = false;
+        
+        
+        for (int i =0; i < sodaa.size(); i++){
+            String n = sodaa.get(i).getName();
+            if(n.contains(g)){
+                System.out.println(sodaa.get(i));
+                f = true;
+            }
+        }
+        if (!f) {
+            System.out.println("none of them! sorry");
+    }
+    }
+        
+        
+                public static void filterNameDrink(ArrayList<Drink> sodaa , String g){
+        boolean f = false;
+        
+        
+        for (int i =0; i < sodaa.size(); i++){
+            String n = sodaa.get(i).getName();
+            if(n.contains(g)){
+                System.out.println(sodaa.get(i));
+                f = true;
+            }
+        }
+        if (!f) {
+            System.out.println("none of them! sorry");
+    }
+    }
 }
         
